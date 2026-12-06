@@ -7,6 +7,7 @@ import CTA from "@/components/home/CTA";
 import Tick from "@/components/ui/Tick";
 import SectionHeader, { SectionLabel } from "@/components/ui/SectionHeader";
 import JsonLd from "@/components/seo/JsonLd";
+import Photo from "@/components/ui/Photo";
 import IndustryFlow from "@/components/industries/IndustryFlow";
 import { HeroDataGraph, type OrbitNode } from "@/components/case-studies/CannabisInteractive";
 import {
@@ -315,7 +316,7 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
           </div>
 
           <p className="mt-6 border-l-2 border-[#003D82]/30 pl-4 text-sm leading-relaxed text-[#64748B]">
-            Charts, batch records and performance figures on this page illustrate how the system works and the targets it supports. They use sample values, not measured client results.
+            Charts, batch records and performance figures on this page illustrate how the system works and the targets it supports. They use sample values, not measured client results. Photography is representative.
           </p>
         </div>
       </section>
@@ -337,6 +338,43 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
                 <p className={`text-[#64748B] leading-relaxed ${c.wide ? "text-[16.5px]" : "text-[15px]"}`}>{c.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Photo band: from botanicals to finished goods ───────── */}
+      <section className="bg-white pb-20 lg:pb-24">
+        <div className="max-w-[1280px] max-w-full mx-auto grid grid-cols-1 gap-4 px-4 sm:px-6 md:grid-cols-[1.5fr_1fr] lg:px-8">
+          <figure className="relative min-h-[300px] overflow-hidden rounded-[24px] md:row-span-2 md:min-h-[480px]">
+            <Photo
+              id="1551884170-09fb70a3a2ed"
+              alt="Production staff in hairnets and gloves working in a clean manufacturing room"
+              className="absolute inset-0 h-full w-full object-cover"
+              sizes="(min-width: 768px) 60vw, 100vw"
+            />
+            <figcaption className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 px-5 py-4 text-[14px] leading-snug text-[#334155] shadow-lg sm:right-auto sm:max-w-sm">
+              <span className="font-bold text-[#003D82]">Batch production.</span> Every batch records what went in, what came out and what was lost.
+            </figcaption>
+          </figure>
+          <div className="grid grid-cols-2 gap-4 md:contents">
+            <figure className="relative min-h-[180px] overflow-hidden rounded-[24px] md:min-h-0">
+              <Photo
+                id="1545840716-c82e9eec6930"
+                alt="Glass jars of dried botanicals and herbal ingredients on shelves"
+                className="absolute inset-0 h-full w-full object-cover"
+                sizes="(min-width: 768px) 40vw, 50vw"
+              />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#003D82] shadow">Raw botanicals</figcaption>
+            </figure>
+            <figure className="relative min-h-[180px] overflow-hidden rounded-[24px] md:min-h-0">
+              <Photo
+                id="1608571702419-f1267e9a18fb"
+                alt="Amber glass bottle of natural oil held in hand"
+                className="absolute inset-0 h-full w-full object-cover"
+                sizes="(min-width: 768px) 40vw, 50vw"
+              />
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#003D82] shadow">Natural oils</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -464,6 +502,25 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
               </div>
             ))}
           </div>
+
+          <figure className="relative mt-10 min-h-[260px] overflow-hidden rounded-[24px]">
+            <Photo
+              id="1509156396595-449e10c5cd3e"
+              alt="Bundles of herbs hanging on a rack to dry"
+              className="absolute inset-0 h-full w-full object-cover"
+              sizes="(min-width: 1280px) 1216px, 100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/10" aria-hidden="true" />
+            <figcaption className="relative max-w-xl p-8 sm:p-10">
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#16A34A]">Looking ahead</div>
+              <p className="mt-2 text-xl font-bold leading-snug text-[#0F172A] sm:text-2xl">
+                With natural ingredients, yield and material utilisation shape the economics of every product.
+              </p>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-[#475569]">
+                Connected Odoo processes give the business a foundation for better production planning, cost management and continuous improvement.
+              </p>
+            </figcaption>
+          </figure>
 
           <div className="mt-14 flex flex-col sm:flex-row gap-4">
             <Link
