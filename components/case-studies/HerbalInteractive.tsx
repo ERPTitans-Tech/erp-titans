@@ -365,7 +365,7 @@ export function TargetModel() {
           const v = target ? r.to : r.from;
           const max = scaleMax(r.unit);
           return (
-            <div key={r.kpi} className="grid grid-cols-1 items-center gap-3 px-5 py-4 sm:px-6 md:grid-cols-[220px_1fr_170px] md:gap-6">
+            <div key={r.kpi} className="grid grid-cols-1 items-center gap-3 px-5 py-4 sm:px-6 md:grid-cols-[230px_1fr_250px] md:gap-6">
               <div className="text-[15px] font-bold text-[#0F172A]">{r.kpi}</div>
               <div className="relative h-4 rounded-full bg-[#F1F5F9]">
                 {/* ghost marker for the other position */}
@@ -394,7 +394,7 @@ export function TargetModel() {
                     {fmt(v, r.unit)}
                   </m.span>
                 </AnimatePresence>
-                <span className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-bold transition-opacity ${target ? "bg-[#DCFCE7] text-[#166534] opacity-100" : "opacity-0"}`}>
+                <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11.5px] font-bold transition-opacity ${target ? "bg-[#DCFCE7] text-[#166534] opacity-100" : "opacity-0"}`}>
                   {r.change}
                 </span>
               </div>
