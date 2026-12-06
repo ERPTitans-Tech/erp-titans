@@ -48,7 +48,8 @@ function useCountUp(target: number, run: boolean, duration = 1400) {
 /* ───────────────────────── 1. Hero: Odoo orbit ───────────────────────── */
 
 // Positions are percentages of a 400 x 340 canvas, so HTML cards and SVG lines line up.
-const orbitNodes = [
+export type OrbitNode = { id: string; label: string; icon: string; x: number; y: number };
+const orbitNodes: OrbitNode[] = [
   { id: "vendor", label: "Vendor lots", icon: "/odoo-icons/svg/purchase.svg", x: 20, y: 17 },
   { id: "lab", label: "Lab COA", icon: "/odoo-icons/svg/quality_control.svg", x: 80, y: 17 },
   { id: "floor", label: "Shop floor", icon: "/odoo-icons/svg/mrp.svg", x: 14, y: 52 },
@@ -58,7 +59,11 @@ const orbitNodes = [
 ];
 const HUB = { x: 50, y: 52 };
 
-export function HeroDataGraph() {
+export function HeroDataGraph({
+  nodes = orbitNodes,
+  outId = "ctls",
+  hubLabel = "One system of record",
+}: { nodes?: OrbitNode[]; outId?: string; hubLabel?: string } = {}) {
   const W = 400;
   const H = 340;
   const px = (p: number) => (p / 100) * W;
@@ -73,8 +78,8 @@ export function HeroDataGraph() {
             <ellipse key={r} cx={px(HUB.x)} cy={py(HUB.y)} rx={r} ry={r * 0.78} fill="none" stroke={NAVY} strokeOpacity={0.08 + i * 0.02} strokeDasharray={i === 1 ? "4 6" : undefined} />
           ))}
 
-          {orbitNodes.map((n) => {
-            const out = n.id === "ctls";
+          {nodes.map((n) => {
+            const out = n.id === outId;
             const d = out
               ? `M${px(HUB.x)},${py(HUB.y)} L${px(n.x)},${py(n.y)}`
               : `M${px(n.x)},${py(n.y)} L${px(HUB.x)},${py(HUB.y)}`;
@@ -107,15 +112,15 @@ export function HeroDataGraph() {
           className="absolute -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-center text-[11px] font-semibold text-[#003D82] sm:text-xs shadow-sm ring-1 ring-[#003D82]/10"
           style={{ left: `${HUB.x}%`, top: `calc(${HUB.y}% + 46px)` }}
         >
-          One system of record
+          {hubLabel}
         </div>
 
         {/* department cards */}
-        {orbitNodes.map((n) => (
+        {nodes.map((n) => (
           <div
             key={n.id}
             className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-2 py-1.5 text-[11px] font-semibold shadow-[0_6px_18px_rgba(15,23,42,0.08)] ring-1 ${
-              n.id === "ctls" ? "text-[#166534] ring-green-200" : "text-[#0F172A] ring-[#E2E8F0]"
+              n.id === outId ? "text-[#166534] ring-green-200" : "text-[#0F172A] ring-[#E2E8F0]"
             }`}
             style={{ left: `${n.x}%`, top: `${n.y}%` }}
           >

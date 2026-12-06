@@ -12,7 +12,14 @@ export type CaseStudySummary = {
   summary: string;
   tags: string[];
   apps: { name: string; icon: string }[];
+  /** false = internal review only: hidden from the index and sitemap, noindex, needs ?review=REVIEW_KEY */
+  published: boolean;
 };
+
+/** Shared key for reviewing unpublished case studies: /case-studies/<slug>?review=<REVIEW_KEY> */
+export const REVIEW_KEY = "et-review-h7q4";
+
+export const publishedCaseStudies = () => caseStudies.filter((c) => c.published);
 
 export const caseStudies: CaseStudySummary[] = [
   {
@@ -33,5 +40,23 @@ export const caseStudies: CaseStudySummary[] = [
       { name: "Sales", icon: "sale_management" },
       { name: "Accounting", icon: "accountant" },
     ],
+    published: true,
+  },
+  {
+    slug: "herbal-products-manufacturer",
+    client: "Herbal Products Manufacturer",
+    industry: "Manufacturing",
+    location: "Mountain West, United States",
+    engagement: "Odoo Manufacturing, Inventory & Accounting",
+    headline: "Batch-level yield, loss and cost visibility for a herbal products, foods and natural oils manufacturer",
+    summary:
+      "Odoo Manufacturing, Inventory and Accounting implemented to connect batch output, production losses and product costs: batch-level yield tracking, planned-versus-actual consumption, scrap and wastage recording, standard-versus-actual costing and product-wise profitability.",
+    tags: ["Odoo", "Manufacturing", "Batch Yield", "Wastage Tracking", "Product Costing", "Profitability"],
+    apps: [
+      { name: "Manufacturing", icon: "mrp" },
+      { name: "Inventory", icon: "stock" },
+      { name: "Accounting", icon: "accountant" },
+    ],
+    published: false,
   },
 ];

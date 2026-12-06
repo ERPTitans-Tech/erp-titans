@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getSite, CA_URL, COM_URL } from "@/lib/site";
 import { locations } from "@/lib/locations";
-import { caseStudies } from "@/lib/case-studies";
+import { publishedCaseStudies } from "@/lib/case-studies";
 import { odooServices } from "@/lib/odoo-services";
 
 // Generated per domain: erptitans.ca lists .ca URLs, erptitans.com lists .com URLs,
@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/locations", 0.8),
     ...locations.filter((l) => l.slug !== "odoo-partner-calgary").map((l) => page(`/${l.slug}`, l.kind === "Country" ? 0.85 : 0.8)),
     page("/case-studies", 0.8, "weekly"),
-    ...caseStudies.map((c) => page(`/case-studies/${c.slug}`, 0.8)),
+    ...publishedCaseStudies().map((c) => page(`/case-studies/${c.slug}`, 0.8)),
     page("/industries/manufacturing", 0.8),
     page("/industries/distribution", 0.8),
     page("/industries/cannabis", 0.8),

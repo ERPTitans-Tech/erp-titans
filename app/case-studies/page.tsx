@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, MapPin, Briefcase } from "lucide-react";
 import CTA from "@/components/home/CTA";
-import { caseStudies } from "@/lib/case-studies";
+import { publishedCaseStudies } from "@/lib/case-studies";
 
 import { alternatesFor } from "@/lib/site";
 export const metadata = {
@@ -37,7 +37,7 @@ export default function CaseStudiesPage() {
       <section className="pb-20 lg:pb-24 bg-[#F8FAFC]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8">
-            {caseStudies.map((cs) => (
+            {publishedCaseStudies().map((cs) => (
               <Link
                 key={cs.slug}
                 href={`/case-studies/${cs.slug}`}
