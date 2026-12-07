@@ -160,5 +160,11 @@ export const industries: Record<IndustryKey, Industry> = {
       { name: "Barcode", icon: "/odoo-icons/svg/stock_barcode.svg", use: "Shop-floor scanning" },
       { name: "Accounting", icon: "/odoo-icons/svg/accountant.svg", use: "Product costing and valuation" },
     ],
+    proof: {
+      title: "Case study: Odoo for a herbal products manufacturer",
+      text: "See how we connected batch yield, production losses, standard-vs-actual costing and product profitability for a US herbal products, foods and natural oils manufacturer.",
+      href: "/case-studies/herbal-products-manufacturer",
+      cta: "Read the case study",
+    },
   },
 };
