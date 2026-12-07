@@ -472,10 +472,10 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
             text="The visibility built into Odoo supports a clear improvement path. These are the target positions the business can work toward with batch yield, loss and cost data in hand."
           />
           <TargetHeadlines />
-          <div className="mt-6">
+          <div className="mt-6 hidden md:block">
             <TargetModel />
           </div>
-          <p className="mt-4 text-sm text-[#64748B]">Illustrative improvement scenario, not measured client results.</p>
+          <p className="mt-4 text-sm text-[#64748B]">Target scenario for illustration, not measured client results.</p>
         </div>
       </section>
 
