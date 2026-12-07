@@ -88,16 +88,50 @@ const orbit: OrbitNode[] = [
   { id: "profit", label: "Profitability", icon: "", x: 76, y: 86 },
 ];
 
-const challenges = [
+const questions = [
+  "How much finished product did that batch actually give us?",
+  "Where did the rest of the material go: milling, pressing, spillage or drying?",
+  "Is this product costing us what we think it does?",
+  "Which products really make us money, and which only look busy?",
+];
+
+// Problem → what we did in Odoo → what changed. Grounded in the engagement scope.
+const story = [
   {
-    title: "Production yield",
-    text: "Understanding how raw material inputs translate into finished product output, batch by batch, when natural ingredients never behave exactly the same twice.",
-    wide: true,
+    area: "Raw materials and production",
+    before: "Material availability, stock and manufacturing needs were managed separately, so production could not always rely on what was on hand.",
+    did: "We implemented Odoo Manufacturing and Inventory together, so every batch draws its ingredients from live stock and finished output lands straight back in it.",
+    after: "Planners see raw material positions against what production needs, and finished goods stock reflects what was actually made.",
+    app: "mrp",
   },
-  { title: "Operational efficiency", text: "Better coordination between raw material availability, inventory and what manufacturing actually needs." },
-  { title: "Loss and wastage", text: "Comparing planned versus actual consumption and output, and recording scrap and wastage where it happens." },
-  { title: "Product costing", text: "Seeing raw material and manufacturing cost components, and comparing standard costs with actual costs." },
-  { title: "Profitability and pricing", text: "Product-wise profitability visibility to support better pricing decisions and margin management." },
+  {
+    area: "Batch yield",
+    before: "Output was known in total, but not how each batch converted its herbs and oils into saleable product.",
+    did: "We set up batch-level tracking of material consumed and output produced, with planned quantities alongside actuals.",
+    after: "Every batch now shows its own yield, and batches that drift from plan stand out for review.",
+    app: "mrp",
+  },
+  {
+    area: "Losses and wastage",
+    before: "Losses were absorbed into overall numbers, so nobody could say where material was being lost or why.",
+    did: "We made scrap and wastage part of the production record, captured where it happens and compared against plan.",
+    after: "Variances are visible batch by batch, with a reason attached, so the team knows where to act first.",
+    app: "quality_control",
+  },
+  {
+    area: "Product costing",
+    before: "Standard costs were used for decisions without a clear comparison to what products actually cost to make.",
+    did: "We configured Odoo costing so material and manufacturing cost components roll into each product, standard versus actual.",
+    after: "Management can see where actual cost differs from standard, and what is driving the difference.",
+    app: "accountant",
+  },
+  {
+    area: "Profitability and pricing",
+    before: "Pricing and margin decisions relied on incomplete product-level information.",
+    did: "We connected Odoo Accounting to manufacturing and inventory, and set up product-wise profitability analysis.",
+    after: "Leadership reviews margin product by product and prices with the real cost in view.",
+    app: "accountant",
+  },
 ];
 
 const transformation: FlowStep[] = [
@@ -105,76 +139,43 @@ const transformation: FlowStep[] = [
     title: "Raw material consumption",
     app: "stock",
     appName: "Inventory",
-    text: "Herbs, oils and other natural ingredients are issued to production against the bill of materials, so every gram consumed is recorded against a batch.",
+    text: "Batch B-2041 of a herbal tea blend is scheduled. Its dried botanicals are issued from stock against the recipe, and every kilogram is recorded against the batch.",
     record: { ref: "WH/RM/00318", status: "Issued", tone: "sky", rows: [["Material", "Dried botanical, milled"], ["Issued to", "Batch B-2041"], ["Quantity", "500 kg"]] },
   },
   {
     title: "Batch production",
     app: "mrp",
     appName: "Manufacturing",
-    text: "Each batch runs as a manufacturing order with planned quantities, so the plan and what actually happened sit side by side.",
+    text: "The batch runs as a manufacturing order. The plan says 500 kg in should give 400 kg of finished blend.",
     record: { ref: "MO/B-2041", status: "In progress", tone: "amber", rows: [["Product", "Herbal tea blend"], ["Planned output", "400 kg"], ["Operations", "Mill · Blend · Pack"]] },
   },
   {
     title: "Yield and losses",
     app: "quality_control",
     appName: "Manufacturing",
-    text: "Actual output, scrap and wastage are recorded at the batch, giving a clear yield figure and the reason behind any variance.",
+    text: "The team records 388 kg out and 62 kg of fines lost in milling. Odoo shows the batch 2.4 points under plan, and why.",
     record: { ref: "Batch B-2041", status: "Reviewed", tone: "green", rows: [["Actual output", "388 kg"], ["Scrap recorded", "62 kg"], ["Yield vs plan", "−2.4 pts"]] },
   },
   {
     title: "Finished goods",
     app: "stock",
     appName: "Inventory",
-    text: "Finished output moves into stock with accurate quantities, so availability and inventory value reflect what was really produced.",
+    text: "The 388 kg moves into finished goods, so stock and inventory value reflect what was really made, not what was planned.",
     record: { ref: "WH/FG/00412", status: "In stock", tone: "green", rows: [["Product", "Herbal tea blend"], ["Received", "388 kg"], ["Location", "Finished goods"]] },
   },
   {
     title: "Manufacturing costs",
     app: "accountant",
     appName: "Accounting",
-    text: "Material, labour and overhead roll into the actual cost of each batch and can be compared with the standard cost.",
+    text: "Material, labour and overhead roll into the batch’s actual cost. The extra loss shows up as cost above standard.",
     record: { ref: "Cost analysis", status: "Posted", tone: "green", rows: [["Standard cost", "$9.40 / unit"], ["Actual cost", "$10.20 / unit"], ["Main driver", "Losses above plan"]] },
   },
   {
     title: "Product profitability",
     app: "accountant",
     appName: "Accounting",
-    text: "Actual costs meet selling prices, product by product, so management can see margin clearly and price with confidence.",
+    text: "Finance sees the blend’s real margin at today’s price, and whether to fix the milling loss, the price, or both.",
     record: { ref: "Profitability", status: "Ready", tone: "green", rows: [["Selling price", "$14.00"], ["Actual margin", "27.1%"], ["Action", "Review pricing"]] },
-  },
-];
-
-const approach = [
-  {
-    app: "Manufacturing & Inventory",
-    icon: "/odoo-icons/svg/mrp.svg",
-    title: "Connected manufacturing and inventory",
-    points: ["Structured manufacturing workflows", "Raw material inventory visibility", "Consumption against manufacturing requirements", "Finished goods output and stock positions"],
-  },
-  {
-    app: "Manufacturing",
-    icon: "/odoo-icons/svg/mrp.svg",
-    title: "Batch-level yield tracking",
-    points: ["Material consumption and output per batch", "Planned vs actual comparison", "Visibility into yield variation", "Performance review across batches"],
-  },
-  {
-    app: "Manufacturing",
-    icon: "/odoo-icons/svg/quality_control.svg",
-    title: "Loss and wastage management",
-    points: ["Planned vs actual consumption and output", "Scrap and wastage recorded at source", "Production variances identified", "Impact on material utilisation and cost"],
-  },
-  {
-    app: "Accounting",
-    icon: "/odoo-icons/svg/accountant.svg",
-    title: "Costing and product profitability",
-    points: ["Raw material and manufacturing cost components", "Standard vs actual costing", "Product-wise profitability analysis", "Better-informed pricing decisions"],
-  },
-  {
-    app: "Accounting",
-    icon: "/odoo-icons/svg/accountant.svg",
-    title: "Integrated accounting",
-    points: ["Operational transactions linked to finance", "Inventory and manufacturing costs in one view", "A clearer picture of business performance"],
   },
 ];
 
@@ -225,7 +226,7 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
       )}
 
       {/* ───────── Hero ───────── */}
-      <section className="relative pt-32 lg:pt-36 pb-16 lg:pb-20 bg-[#F8FAFC] overflow-hidden">
+      <section className="relative pt-32 lg:pt-36 pb-12 lg:pb-14 bg-[#F8FAFC] overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
           <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-sky-100/50 blur-[120px]" />
           <div className="absolute top-[20%] -right-[10%] w-[40%] h-[40%] rounded-full bg-green-50/60 blur-[100px]" />
@@ -257,9 +258,9 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
                 Yield, Cost and Profit Visibility for a Herbal Products Manufacturer
               </h1>
               <p className="text-lg md:text-xl text-[#475569] leading-relaxed font-medium max-w-2xl mb-6">
-                A specialist manufacturer of herbal products, herbal foods and natural oils in the Mountain West region of the
-                United States. We implemented Odoo Manufacturing, Inventory and Accounting to connect batch output, production
-                losses and product costs in one system.
+                A Mountain West manufacturer of herbal products, herbal foods and natural oils knew its products inside out, but not
+                what each batch really yielded or what each product really cost. We connected their production, inventory and
+                accounting in Odoo so those answers are always at hand.
               </p>
               <div className="rounded-[20px] bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.05)] ring-1 ring-[#E2E8F0]">
                 <div className="mb-4 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0EA5E9]">What the platform covers</div>
@@ -321,31 +322,46 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
         </div>
       </section>
 
-      {/* ───────── Challenge ───────── */}
-      <section className="py-20 lg:py-24 bg-white border-t border-[#E2E8F0]">
+      {/* ───────── 1. Before ───────── */}
+      <section className="py-14 lg:py-16 bg-white border-t border-[#E2E8F0]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            n="1"
-            label="The challenge"
-            title="Natural ingredients, variable yields, thin margins"
-            text="For manufacturers working with herbs, natural ingredients, foods and oils, profit depends on more than the selling price. It depends on how well raw materials turn into saleable output, and on knowing what each product really costs to make."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {challenges.map((c) => (
-              <div key={c.title} className={`rounded-[20px] bg-[#F8FAFC] border border-gray-100 p-7 ${c.wide ? "md:col-span-2 lg:col-span-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-center lg:bg-gradient-to-br lg:from-[#EFF6FF] lg:to-[#F0FDF4]" : ""}`}>
-                {c.wide && <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#0EA5E9]">The core question</div>}
-                <h3 className={`font-bold text-[#0F172A] mb-2 ${c.wide ? "text-2xl" : "text-lg"}`}>{c.title}</h3>
-                <p className={`text-[#64748B] leading-relaxed ${c.wide ? "text-[16.5px]" : "text-[15px]"}`}>{c.text}</p>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <div>
+              <SectionLabel n="1">Before ERP Titans</SectionLabel>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#003D82] leading-tight">
+                Good products, but the numbers behind them were hard to see
+              </h2>
+              <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-[#475569]">
+                <p>
+                  Our client makes herbal products, herbal foods and natural oils. Natural ingredients never behave exactly the same
+                  twice: one lot of herbs mills differently from the next, oils press out at different rates, and moisture comes and goes in drying.
+                </p>
+                <p>
+                  Production, inventory and finance each held part of the picture, but they weren&apos;t connected. The team could see how much
+                  they made overall, but not how each batch performed, where material was being lost, or what each product really cost to make.
+                  That made pricing and margin decisions harder than they should have been.
+                </p>
               </div>
-            ))}
+            </div>
+
+            <div className="flex flex-col rounded-[24px] bg-gradient-to-br from-[#EFF6FF] to-[#F0FDF4] p-6 ring-1 ring-[#003D82]/10 sm:p-7">
+              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0EA5E9]">Questions that took too long to answer</div>
+              <ul className="mt-4 flex flex-1 flex-col justify-between gap-3">
+                {questions.map((q) => (
+                  <li key={q} className="rounded-2xl bg-white px-5 py-4 text-[16px] font-semibold leading-snug text-[#0F172A] ring-1 ring-[#E2E8F0]">
+                    &ldquo;{q}&rdquo;
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ───────── Photo band: from botanicals to finished goods ───────── */}
-      <section className="bg-white pb-20 lg:pb-24">
+      {/* ───────── Photo band ───────── */}
+      <section className="bg-white pb-14 lg:pb-16">
         <div className="max-w-[1280px] max-w-full mx-auto grid grid-cols-1 gap-4 px-4 sm:px-6 md:grid-cols-[1.5fr_1fr] lg:px-8">
-          <figure className="relative min-h-[300px] overflow-hidden rounded-[24px] md:row-span-2 md:min-h-[480px]">
+          <figure className="relative min-h-[260px] overflow-hidden rounded-[24px] md:row-span-2 md:min-h-[420px]">
             <Photo
               id="1551884170-09fb70a3a2ed"
               alt="Production staff in hairnets and gloves working in a clean manufacturing room"
@@ -353,108 +369,91 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
               sizes="(min-width: 768px) 60vw, 100vw"
             />
             <figcaption className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 px-5 py-4 text-[14px] leading-snug text-[#334155] shadow-lg sm:right-auto sm:max-w-sm">
-              <span className="font-bold text-[#003D82]">Batch production.</span> Every batch records what went in, what came out and what was lost.
+              <span className="font-bold text-[#003D82]">Batch production.</span> The work was skilled and careful. What was missing was visibility.
             </figcaption>
           </figure>
           <div className="grid grid-cols-2 gap-4 md:contents">
-            <figure className="relative min-h-[180px] overflow-hidden rounded-[24px] md:min-h-0">
-              <Photo
-                id="1545840716-c82e9eec6930"
-                alt="Glass jars of dried botanicals and herbal ingredients on shelves"
-                className="absolute inset-0 h-full w-full object-cover"
-                sizes="(min-width: 768px) 40vw, 50vw"
-              />
+            <figure className="relative min-h-[160px] overflow-hidden rounded-[24px] md:min-h-0">
+              <Photo id="1545840716-c82e9eec6930" alt="Glass jars of dried botanicals and herbal ingredients on shelves" className="absolute inset-0 h-full w-full object-cover" sizes="(min-width: 768px) 40vw, 50vw" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#003D82] shadow">Raw botanicals</figcaption>
             </figure>
-            <figure className="relative min-h-[180px] overflow-hidden rounded-[24px] md:min-h-0">
-              <Photo
-                id="1608571702419-f1267e9a18fb"
-                alt="Amber glass bottle of natural oil held in hand"
-                className="absolute inset-0 h-full w-full object-cover"
-                sizes="(min-width: 768px) 40vw, 50vw"
-              />
+            <figure className="relative min-h-[160px] overflow-hidden rounded-[24px] md:min-h-0">
+              <Photo id="1608571702419-f1267e9a18fb" alt="Amber glass bottle of natural oil held in hand" className="absolute inset-0 h-full w-full object-cover" sizes="(min-width: 768px) 40vw, 50vw" />
               <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12px] font-semibold text-[#003D82] shadow">Natural oils</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      {/* ───────── Transformation flow ───────── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] to-[#EFF6FF] py-20 lg:py-24 border-t border-[#E2E8F0]">
+      {/* ───────── 2. What we did ───────── */}
+      <section className="py-14 lg:py-16 bg-[#F8FAFC] border-t border-[#E2E8F0]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
             n="2"
-            label="The transformation"
-            title="From raw herb to product profit, in one connected flow"
-            text="Every step updates the next: what goes into a batch, what comes out, what was lost, what it cost and what each product really earns."
-          />
-          <IndustryFlow steps={transformation} />
-        </div>
-      </section>
-
-      {/* ───────── Batch yield ───────── */}
-      <section className="py-20 lg:py-24 bg-white border-t border-[#E2E8F0]">
-        <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            n="3"
-            label="Yield and losses"
-            title="Every batch tells you what it yielded and what it lost"
-            text="Planned versus actual consumption and output, with scrap and wastage recorded at the source. Variances stand out batch by batch instead of hiding in month-end totals."
-          />
-          <BatchYieldExplorer />
-        </div>
-      </section>
-
-      {/* ───────── What we built ───────── */}
-      <section className="py-20 lg:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0]">
-        <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            n="4"
-            label="What we built"
-            title="Five building blocks, one integrated Odoo"
-            text="Manufacturing, Inventory and Accounting were implemented together so operational activity and financial results come from the same transactions."
+            label="What we did"
+            title="Five problems, five fixes, one connected Odoo"
+            text="We implemented Odoo Manufacturing, Inventory and Accounting together and worked through each problem in turn. Here is what we found, what we changed and what it means for the team today."
+            className="mb-8!"
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-            {approach.map(({ icon, app, title, points }, i) => (
-              <div
-                key={title}
-                className={`bg-white rounded-[24px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:-translate-y-0.5 transition-transform duration-300 ${
-                  i < 3 ? "lg:col-span-2" : i === 3 ? "lg:col-span-3" : "md:col-span-2 lg:col-span-3"
-                }`}
-              >
-                <div className="flex items-center gap-4 mb-5">
-                  <span className="w-14 h-14 rounded-2xl bg-[#F8FAFC] border border-gray-100 flex items-center justify-center shrink-0">
-                    <Image src={icon} alt="" width={50} height={50} className="w-9 h-9" />
-                  </span>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#003D82] leading-tight">{title}</h3>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">Odoo {app}</span>
-                  </div>
+          <div className="hidden grid-cols-[180px_1fr_1fr_1fr] gap-6 px-6 pb-3 text-[11px] font-bold uppercase tracking-[0.14em] lg:grid">
+            <span className="text-[#94A3B8]">Area</span>
+            <span className="text-[#DC2626]">Before</span>
+            <span className="text-[#003D82]">What we did in Odoo</span>
+            <span className="text-[#16A34A]">What changed</span>
+          </div>
+          <div className="space-y-3">
+            {story.map((r) => (
+              <div key={r.area} className="grid grid-cols-1 gap-4 rounded-[20px] bg-white p-5 ring-1 ring-[#E2E8F0] sm:p-6 lg:grid-cols-[180px_1fr_1fr_1fr] lg:gap-6">
+                <div className="flex items-center gap-3 lg:items-start">
+                  <Image src={`/odoo-icons/svg/${r.app}.svg`} alt="" width={50} height={50} className="h-8 w-8 shrink-0" />
+                  <span className="text-[16px] font-extrabold leading-tight text-[#0F172A]">{r.area}</span>
                 </div>
-                <ul className="space-y-3">
-                  {points.map((p) => (
-                    <li key={p} className="flex gap-2.5 text-[15px] text-[#475569] leading-snug">
-                      <Tick tone="green" className="mt-1" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DC2626] lg:hidden">Before</div>
+                  <p className="text-[15px] leading-relaxed text-[#64748B]">{r.before}</p>
+                </div>
+                <div>
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#003D82] lg:hidden">What we did</div>
+                  <p className="text-[15px] leading-relaxed text-[#334155]">{r.did}</p>
+                </div>
+                <div className="rounded-xl bg-[#F0FDF4] p-4 ring-1 ring-green-200">
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#16A34A] lg:hidden">What changed</div>
+                  <p className="text-[15px] font-medium leading-relaxed text-[#14532D]">{r.after}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ───────── Costing & profitability ───────── */}
-      <section className="py-20 lg:py-24 bg-white border-t border-[#E2E8F0]">
+      {/* ───────── 3. Follow one batch ───────── */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#EFF6FF] py-14 lg:py-16 border-t border-[#E2E8F0]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            n="5"
-            label="Costing and profitability"
-            title="Know what each product really costs, and what it earns"
-            text="Standard-versus-actual costing shows where manufacturing costs drift and why. Product-wise profitability turns that into pricing and product decisions."
+            n="3"
+            label="Follow one batch"
+            title="One batch of herbal tea blend, from shelf to margin"
+            text="This is how a single batch now moves through Odoo, and how a loss on the milling line becomes a clear pricing conversation instead of a month-end mystery."
+            className="mb-8!"
           />
+          <IndustryFlow steps={transformation} />
+        </div>
+      </section>
+
+      {/* ───────── 4. What the team sees now ───────── */}
+      <section className="py-14 lg:py-16 bg-white border-t border-[#E2E8F0]">
+        <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeader
+            n="4"
+            label="After ERP Titans"
+            title="What production and finance see now"
+            text="The same transactions feed both sides of the business. The production manager reviews batches; finance reviews cost and margin. Both are looking at the same numbers."
+            className="mb-8!"
+          />
+          <div className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#64748B]">The production manager&apos;s view</div>
+          <BatchYieldExplorer />
+          <div className="mb-3 mt-8 text-[11px] font-bold uppercase tracking-[0.14em] text-[#64748B]">The finance view</div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <CostingExplorer />
             <ProfitabilityRanking />
@@ -462,14 +461,15 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
         </div>
       </section>
 
-      {/* ───────── Target performance model ───────── */}
-      <section className="py-20 lg:py-24 bg-[#F8FAFC] border-t border-[#E2E8F0]">
+      {/* ───────── 5. Where it leads ───────── */}
+      <section className="py-14 lg:py-16 bg-[#F8FAFC] border-t border-[#E2E8F0]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            n="6"
-            label="Performance model"
-            title="Driving manufacturing efficiency and profitability"
-            text="The visibility built into Odoo supports a clear improvement path. These are the target positions the business can work toward with batch yield, loss and cost data in hand."
+            n="5"
+            label="Where it leads"
+            title="With yield, loss and cost in view, here is the target"
+            text="Visibility is the first step. These are the targets the business can now work toward, measured batch by batch in the same system."
+            className="mb-8!"
           />
           <TargetHeadlines />
           <div className="mt-6 hidden md:block">
@@ -480,11 +480,11 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
       </section>
 
       {/* ───────── Business value ───────── */}
-      <section className="py-20 lg:py-24 bg-white border-t border-[#E2E8F0]">
+      <section className="py-14 lg:py-16 bg-white border-t border-[#E2E8F0]">
         <div className="max-w-[1280px] max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 grid grid-cols-1 gap-x-16 gap-y-4 lg:grid-cols-2 lg:items-end">
+          <div className="mb-8 grid grid-cols-1 gap-x-16 gap-y-4 lg:grid-cols-2 lg:items-end">
             <div>
-              <SectionLabel n="7">The result</SectionLabel>
+              <SectionLabel n="6">The result</SectionLabel>
               <h2 className="text-3xl md:text-4xl font-extrabold text-[#003D82] leading-tight">More than an ERP: a clearer view of the business</h2>
             </div>
             <p className="text-lg text-[#64748B] leading-relaxed">
@@ -503,7 +503,7 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
             ))}
           </div>
 
-          <figure className="relative mt-10 min-h-[260px] overflow-hidden rounded-[24px]">
+          <figure className="relative mt-8 min-h-[240px] overflow-hidden rounded-[24px]">
             <Photo
               id="1509156396595-449e10c5cd3e"
               alt="Bundles of herbs hanging on a rack to dry"
@@ -522,7 +522,7 @@ export default async function HerbalManufacturerCaseStudyPage({ searchParams }: 
             </figcaption>
           </figure>
 
-          <div className="mt-14 flex flex-col sm:flex-row gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
               href="/industries/manufacturing"
               className="inline-flex items-center justify-center gap-2 rounded-sm border-2 border-[#CBD5E1] bg-white px-7 py-3.5 font-medium text-[#0F172A] hover:border-[#94A3B8] transition-colors"
