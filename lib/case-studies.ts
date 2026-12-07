@@ -57,6 +57,6 @@ export const caseStudies: CaseStudySummary[] = [
       { name: "Inventory", icon: "stock" },
       { name: "Accounting", icon: "accountant" },
     ],
-    published: false,
+    published: true,
   },
 ];
