@@ -1,0 +1,107 @@
+import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+// Social image for the herbal products manufacturer case study.
+//   /social/herbal-manufacturer            → 1200×1200 (LinkedIn feed post)
+//   /social/herbal-manufacturer?size=wide  → 1200×630  (link preview / og:image)
+// Real photography (Unsplash License: free for commercial use) with the ERP Titans logo.
+
+export const runtime = "nodejs";
+
+const PHOTO = "https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?fit=crop&crop=entropy&q=82&fm=jpg";
+
+export async function GET(req: Request) {
+  const wide = new URL(req.url).searchParams.get("size") === "wide";
+  const W = 1200;
+  const H = wide ? 630 : 1200;
+
+  const logo = await readFile(path.join(process.cwd(), "public", "logo.png"));
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+
+  return new ImageResponse(
+    (
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "sans-serif" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${PHOTO}&w=${W * 2}&h=${H * 2}`}
+          alt=""
+          width={W}
+          height={H}
+          style={{ position: "absolute", top: 0, left: 0, width: W, height: H, objectFit: "cover" }}
+        />
+        {/* soft fade so the text stays readable without hiding the photo */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: wide ? 360 : 560,
+            display: "flex",
+            background: "linear-gradient(180deg, rgba(0,32,72,0) 0%, rgba(0,32,72,0.55) 45%, rgba(0,32,72,0.88) 100%)",
+          }}
+        />
+
+        {/* logo tile */}
+        <div
+          style={{
+            position: "absolute",
+            top: wide ? 36 : 56,
+            left: wide ? 40 : 56,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "rgba(255,255,255,0.96)",
+            borderRadius: 28,
+            padding: wide ? "14px 22px" : "20px 30px",
+            boxShadow: "0 12px 30px rgba(0,0,0,0.18)",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoSrc} alt="ERP Titans" width={wide ? 96 : 140} height={wide ? 79 : 115} />
+        </div>
+
+        {/* title block */}
+        <div
+          style={{
+            position: "absolute",
+            left: wide ? 40 : 56,
+            right: wide ? 40 : 56,
+            bottom: wide ? 36 : 64,
+            display: "flex",
+            flexDirection: "column",
+            color: "white",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignSelf: "flex-start",
+              alignItems: "center",
+              background: "#16A34A",
+              borderRadius: 999,
+              padding: wide ? "6px 16px" : "10px 22px",
+              fontSize: wide ? 18 : 26,
+              fontWeight: 700,
+              letterSpacing: 1,
+            }}
+          >
+            ODOO CASE STUDY
+          </div>
+          <div style={{ display: "flex", marginTop: wide ? 14 : 24, fontSize: wide ? 56 : 84, fontWeight: 800, lineHeight: 1.04 }}>
+            From raw herb to product profit
+          </div>
+          <div style={{ display: "flex", marginTop: wide ? 10 : 18, fontSize: wide ? 24 : 34, color: "#DBEAFE" }}>
+            Herbal products manufacturing · erptitans.com
+          </div>
+        </div>
+      </div>
+    ),
+    {
+      width: W,
+      height: H,
+      headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" },
+    }
+  );
+}

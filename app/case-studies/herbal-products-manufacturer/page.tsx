@@ -50,7 +50,13 @@ export async function generateMetadata(): Promise<Metadata> {
       "Odoo partner USA",
     ],
     alternates: alternatesFor(PATH),
-    openGraph: { title: TITLE, description: DESCRIPTION, type: "article" },
+    openGraph: {
+      title: TITLE,
+      description: DESCRIPTION,
+      type: "article",
+      images: [{ url: "/social/herbal-manufacturer?size=wide", width: 1200, height: 630, alt: "From raw herb to product profit: ERP Titans Odoo case study" }],
+    },
+    twitter: { card: "summary_large_image", images: ["/social/herbal-manufacturer?size=wide"] },
     robots: entry.published ? { index: true, follow: true } : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   };
 }
