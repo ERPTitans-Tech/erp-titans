@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 
 const W = 1200;
 const H = 1200;
-const PHOTO = "https://images.unsplash.com/photo-1545840716-c82e9eec6930?fit=crop&crop=entropy&q=82&fm=jpg&w=1800&h=1800";
+const PHOTO = "https://images.unsplash.com/photo-1545840716-c82e9eec6930?fit=crop&crop=entropy&q=82&fm=jpg&w=1140&h=1800";
 const NAVY = "#0B2E6B";
 const BLUE = "#1D6FE0";
 
@@ -56,15 +56,18 @@ export async function GET() {
       <div style={{ width: W, height: H, display: "flex", position: "relative", fontFamily: "Inter, sans-serif", background: "#F4F7FB" }}>
         {photo && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt="" width={W} height={H} style={{ position: "absolute", top: 0, left: 0, width: W, height: H, objectFit: "cover" }} />
+          <img src={photo} alt="" width={760} height={H} style={{ position: "absolute", top: 0, left: 440, width: 760, height: H, objectFit: "cover" }} />
         )}
-        {/* light wash from the left so the headline reads cleanly over the photo */}
+        {/* the photo melts into the light panel on the left */}
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            top: 0,
+            left: 440,
+            width: 380,
+            height: H,
             display: "flex",
-            background: "linear-gradient(90deg, rgba(244,247,251,0.98) 0%, rgba(244,247,251,0.94) 40%, rgba(244,247,251,0.35) 70%, rgba(244,247,251,0) 100%)",
+            background: "linear-gradient(90deg, #F4F7FB 0%, rgba(244,247,251,0.85) 35%, rgba(244,247,251,0) 100%)",
           }}
         />
 
