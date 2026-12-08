@@ -6,6 +6,7 @@ import { m, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import { publishedCaseStudies } from "@/lib/case-studies";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,7 +25,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  type SubLink = { name: string; href: string; description?: string; featured?: boolean };
+  type SubLink = { name: string; href: string; description?: string; featured?: boolean; badge?: string };
   type NavLink = { name: string; href: string; dropdown?: SubLink[] };
 
   const navLinks: NavLink[] = [
@@ -44,12 +45,14 @@ export default function Navbar() {
       href: "/case-studies",
       dropdown: [
         { name: "All Case Studies", href: "/case-studies" },
-        {
-          name: "Top-Tier Cannabis Brand",
-          href: "/case-studies/top-tier-cannabis-brand",
-          description: "Odoo ERP, COA & CTLS compliance",
+        // every published case study, straight from the registry
+        ...publishedCaseStudies().map((c) => ({
+          name: c.nav.label,
+          href: `/case-studies/${c.slug}`,
+          description: c.nav.description,
+          badge: c.industry,
           featured: true,
-        },
+        })),
       ]
     },
     { name: "About", href: "/about" },
@@ -128,8 +131,8 @@ export default function Navbar() {
                                   onClick={() => setDesktopOpen(null)}
                                   className="group flex items-center gap-4 px-4 py-3 rounded-xl border border-gray-100 hover:border-[#003D82]/30 hover:bg-[#F8FAFC] transition-all duration-200 hover:translate-x-1"
                                 >
-                                  <span className="shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#003D82]">
-                                    Case 01
+                                  <span className="w-[112px] shrink-0 rounded-full bg-[#EFF6FF] px-2.5 py-1 text-center text-[11px] font-bold uppercase tracking-wider text-[#003D82]">
+                                    {sublink.badge}
                                   </span>
                                   <span className="flex flex-col">
                                     <span className="font-semibold text-[#0F172A] group-hover:text-[#003D82] whitespace-nowrap">{sublink.name}</span>

@@ -1,6 +1,8 @@
-// Central registry of published case studies.
-// The /case-studies index page renders cards from this list, so adding a new
-// case study = add an entry here + create app/case-studies/<slug>/page.tsx.
+// Central registry of case studies.
+// Everything that lists case studies reads from here: the /case-studies index, the
+// "Case Studies" menu in the navbar (desktop and mobile) and the sitemap.
+// Adding a new case study = add an entry here + create app/case-studies/<slug>/page.tsx.
+// It appears everywhere automatically once `published` is true.
 
 export type CaseStudySummary = {
   slug: string;
@@ -12,6 +14,8 @@ export type CaseStudySummary = {
   summary: string;
   tags: string[];
   apps: { name: string; icon: string }[];
+  /** short label and one-liner for the navbar menu */
+  nav: { label: string; description: string };
   /** false = internal review only: hidden from the index and sitemap, noindex, needs ?review=REVIEW_KEY */
   published: boolean;
 };
@@ -24,6 +28,7 @@ export const publishedCaseStudies = () => caseStudies.filter((c) => c.published)
 export const caseStudies: CaseStudySummary[] = [
   {
     slug: "top-tier-cannabis-brand",
+    nav: { label: "Top-Tier Cannabis Brand", description: "Odoo ERP, COA & CTLS compliance" },
     client: "Top-Tier Cannabis Brand",
     industry: "Cannabis",
     location: "Alberta, Canada",
@@ -44,6 +49,7 @@ export const caseStudies: CaseStudySummary[] = [
   },
   {
     slug: "herbal-products-manufacturer",
+    nav: { label: "Herbal Products Manufacturer", description: "Batch yield, wastage & product costing" },
     client: "Herbal Products Manufacturer",
     industry: "Manufacturing",
     location: "Mountain West, United States",
