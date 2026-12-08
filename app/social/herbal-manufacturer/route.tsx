@@ -32,13 +32,13 @@ export async function GET(req: Request) {
   }
 
   // plain-text health check: /social/herbal-manufacturer?check=1
-  if (new URL(req.url).searchParams.get("check")) {
+  if (new URL(req.url).searchParams.get("check") === "1") {
     return new Response(`photo: ${photoSrc ? "ok " + Math.round((photoSrc.length * 3) / 4 / 1024) + " KB" : "failed " + photoErr}\nlogo: ${logo.length} bytes`, {
       headers: { "Content-Type": "text/plain" },
     });
   }
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "sans-serif" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -127,4 +127,15 @@ export async function GET(req: Request) {
       headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" },
     }
   );
+
+  // /social/herbal-manufacturer?check=render → confirms the PNG renders and reports its size
+  if (new URL(req.url).searchParams.get("check") === "render") {
+    try {
+      const bytes = (await image.arrayBuffer()).byteLength;
+      return new Response(`render: ok ${Math.round(bytes / 1024)} KB, ${W}x${H}, photo ${photoSrc ? "included" : "missing"}`, { headers: { "Content-Type": "text/plain" } });
+    } catch (e) {
+      return new Response(`render: failed ${String(e)}`, { headers: { "Content-Type": "text/plain" } });
+    }
+  }
+  return image;
 }
