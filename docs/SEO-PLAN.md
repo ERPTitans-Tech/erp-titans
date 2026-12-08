@@ -155,3 +155,10 @@ Footer links to every service and location page; location pages link to all serv
 - One new guide or case study per month, each targeting a specific search.
 - Keep titles, descriptions, structured data, sitemaps and internal links current on every new page.
 - Re-submit new and changed URLs to IndexNow after each deploy.
+
+### Scheduled SEO tasks (set up December 8, 2026; run in the cloud, results pushed to the owner's phone)
+| Task | When (Calgary time) | What it does | Changes the live site? |
+|---|---|---|---|
+| ERP Titans SEO health check | Every 6 hours (about 5:15 am, 11:15 am, 5:15 pm, 11:15 pm) | Checks sitemaps, robots.txt and key pages on both domains for errors, missing titles/descriptions or accidental noindex | No, report only |
+| ERP Titans daily ranking watch | Daily, 4:41 pm | Searches 11 target queries, logs where ERP Titans appears in docs/seo-rank-log.md on the `seo-reports` branch, suggests the best content opportunity and off-site actions | No (logs to a separate branch) |
+| ERP Titans weekly SEO guide draft | Mondays, 1:23 pm | Researches and writes one new Insights guide, opens a pull request for approval | No, nothing goes live until the owner approves |
