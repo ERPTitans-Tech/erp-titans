@@ -19,17 +19,40 @@ export async function GET(req: Request) {
   const logo = await readFile(path.join(process.cwd(), "public", "logo.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
+  // download the photo on the server and inline it, so rendering never depends on a second fetch
+  let photoSrc: string | null = null;
+  let photoErr = "";
+  try {
+    const r = await fetch(`${PHOTO}&w=${W * 2}&h=${H * 2}`, { cache: "force-cache" });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    photoSrc = `data:image/jpeg;base64,${buf.toString("base64")}`;
+  } catch (e) {
+    photoErr = String(e);
+  }
+
+  // plain-text health check: /social/herbal-manufacturer?check=1
+  if (new URL(req.url).searchParams.get("check")) {
+    return new Response(`photo: ${photoSrc ? "ok " + Math.round((photoSrc.length * 3) / 4 / 1024) + " KB" : "failed " + photoErr}\nlogo: ${logo.length} bytes`, {
+      headers: { "Content-Type": "text/plain" },
+    });
+  }
+
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "sans-serif" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`${PHOTO}&w=${W * 2}&h=${H * 2}`}
-          alt=""
-          width={W}
-          height={H}
-          style={{ position: "absolute", top: 0, left: 0, width: W, height: H, objectFit: "cover" }}
-        />
+        {photoSrc ? (
+          <img
+            src={photoSrc}
+            alt=""
+            width={W}
+            height={H}
+            style={{ position: "absolute", top: 0, left: 0, width: W, height: H, objectFit: "cover" }}
+          />
+        ) : (
+          <div style={{ position: "absolute", inset: 0, display: "flex", background: "linear-gradient(135deg, #003D82 0%, #0A4FA3 60%, #16A34A 100%)" }} />
+        )}
         {/* soft fade so the text stays readable without hiding the photo */}
         <div
           style={{
