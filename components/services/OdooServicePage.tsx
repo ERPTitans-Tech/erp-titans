@@ -12,12 +12,18 @@ import { odooServices, type OdooService } from "@/lib/odoo-services";
 import Tick from "@/components/ui/Tick";
 import { ServiceShift, ServiceJourney } from "@/components/services/ServiceDetail";
 import { serviceExtras } from "@/lib/odoo-service-extras";
+import { insights } from "@/lib/insights";
 
 export default async function OdooServicePage({ s }: { s: OdooService }) {
   const SITE_URL = (await getSite()).base;
   const url = `${SITE_URL}/${s.slug}`;
   const related = odooServices.filter((x) => x.slug !== s.slug);
   const x = serviceExtras[s.slug];
+  const guideSlug: Record<string, string> = {
+    "odoo-rescue": "fix-failed-odoo-implementation",
+    "odoo-migration": "quickbooks-to-odoo-migration",
+  };
+  const guide = insights.find((i) => i.slug === (guideSlug[s.slug] ?? "odoo-implementation-guide"));
   const journey = s.process.map((p, i) => ({ ...p, get: x?.steps[i]?.get ?? "", you: x?.steps[i]?.you ?? "" }));
 
   const schema = [
@@ -156,6 +162,11 @@ export default async function OdooServicePage({ s }: { s: OdooService }) {
                 </Link>
               ))}
             </div>
+            {guide && (
+              <Link href={`/insights/${guide.slug}`} className="mt-5 inline-flex items-center gap-2 text-[15px] font-semibold text-[#003D82] hover:underline">
+                Read our guide: {guide.title} <ArrowRight size={15} />
+              </Link>
+            )}
           </div>
           <div>
             <h2 className="mb-4 text-lg font-bold text-[#0F172A]">Where we deliver</h2>

@@ -9,6 +9,7 @@ const company = [
   { href: "/services", label: "Services" },
   { href: "/odoo", label: "Odoo" },
   { href: "/case-studies", label: "Case studies" },
+  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];

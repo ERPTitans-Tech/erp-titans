@@ -1,0 +1,30 @@
+# ERP Titans
+
+> ERP Titans Inc is an official Odoo Ready Partner headquartered in Calgary, Alberta, Canada. We implement, migrate, customize, integrate, support and rescue Odoo ERP for small and mid-sized businesses across Canada and the United States, with particular depth in manufacturing, distribution and regulated industries such as cannabis.
+
+## Services
+- [Odoo implementation](https://erptitans.com/odoo-implementation)
+- [Odoo rescue and recovery](https://erptitans.com/odoo-rescue)
+- [Odoo migration and upgrades](https://erptitans.com/odoo-migration)
+- [Odoo customization and development](https://erptitans.com/odoo-customization)
+- [Odoo integration](https://erptitans.com/odoo-integration)
+- [Odoo support and managed services](https://erptitans.com/odoo-support)
+
+## Locations
+- [Odoo partner in Calgary](https://erptitans.com/odoo-partner-calgary)
+- [Odoo partner in Canada](https://erptitans.com/odoo-partner-canada)
+- [Odoo partner in the USA](https://erptitans.com/odoo-partner-usa)
+- [All locations](https://erptitans.com/locations)
+
+## Case studies
+- [Full Odoo ERP for a top-tier Canadian cannabis brand](https://erptitans.com/case-studies/top-tier-cannabis-brand)
+- [Batch yield and costing for a US herbal products manufacturer](https://erptitans.com/case-studies/herbal-products-manufacturer)
+
+## Guides
+- [Odoo implementation guide](https://erptitans.com/insights/odoo-implementation-guide)
+- [How to recover a failed Odoo implementation](https://erptitans.com/insights/fix-failed-odoo-implementation)
+- [QuickBooks to Odoo migration checklist](https://erptitans.com/insights/quickbooks-to-odoo-migration)
+- [Odoo for manufacturing](https://erptitans.com/insights/odoo-for-manufacturing)
+
+## Contact
+- [Contact and booking](https://erptitans.com/contact) · sales@erptitans.com

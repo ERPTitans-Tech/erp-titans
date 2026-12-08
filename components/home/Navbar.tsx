@@ -55,6 +55,7 @@ export default function Navbar() {
         })),
       ]
     },
+    { name: "Insights", href: "/insights" },
     { name: "About", href: "/about" },
     { name: "Odoo", href: "/odoo" },
     { name: "Contact", href: "/contact" },

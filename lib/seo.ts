@@ -12,6 +12,8 @@ export const organizationSchema = {
   logo: `${SITE_URL}/logo.png`,
   image: `${SITE_URL}/opengraph-image`,
   email: "sales@erptitans.com",
+  telephone: "+1-587-577-8497",
+  sameAs: ["https://erpresearch.com/odoo-partners/erp-titans-inc"],
   description:
     "ERP Titans is an official Odoo Ready Partner based in Calgary, Alberta, providing Odoo ERP implementation, migration, customization, support and ERP recovery for businesses across Canada and the United States.",
   slogan: "Fix your broken ERP. Scale your business.",
@@ -48,6 +50,9 @@ export const organizationSchema = {
     "Cannabis ERP",
     "Seed-to-sale traceability",
     "Health Canada CTLS reporting",
+    "QuickBooks to Odoo migration",
+    "Batch yield and product costing",
+    "Food and herbal products manufacturing ERP",
   ],
 };
 
