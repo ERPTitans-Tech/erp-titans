@@ -16,21 +16,25 @@ const inter = Inter({
 // Metadata depends on the domain: erptitans.ca (Canada) or erptitans.com (US / international).
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
+  // erptitans.com targets the USA first; erptitans.ca leads with Calgary and Canada.
+  const homeTitle = site.isCA ? "Odoo Partner in Calgary, Canada & USA | ERP Titans" : "Odoo Implementation Partner for US & Canadian Businesses | ERP Titans";
   return {
     metadataBase: new URL(site.base),
     title: {
-      default: "Odoo Partner in Calgary, Canada & USA | ERP Titans",
+      default: homeTitle,
       template: "%s | ERP Titans",
     },
     description: site.isCA
       ? "ERP Titans is an official Odoo Ready Partner based in Calgary, Alberta. Odoo ERP implementation, migration, customization, support and ERP recovery for manufacturers, distributors and SMEs across Canada and the USA."
-      : "ERP Titans is an official Odoo Ready Partner based in Calgary, Alberta, serving the USA and Canada. Odoo ERP implementation, migration, customization, support and ERP recovery for manufacturers, distributors and SMEs.",
+      : "Odoo implementation partner for growing US businesses: Odoo ERP implementation, migration, customization, integration, support and recovery for manufacturers and distributors across the United States and Canada.",
     applicationName: "ERP Titans",
     keywords: [
       "Odoo partner",
       "Odoo partner Calgary",
       "Odoo partner Canada",
       "Odoo partner USA",
+      "Odoo implementation USA",
+      "Odoo partner United States",
       "Odoo implementation partner",
       "Odoo ERP implementation",
       "Odoo consultant",
@@ -45,13 +49,14 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: site.ogLocale,
       type: "website",
       siteName: "ERP Titans",
-      title: "Odoo Partner in Calgary, Canada & USA | ERP Titans",
-      description:
-        "Official Odoo Ready Partner in Calgary, Alberta. Odoo implementation, migration, support and ERP recovery across Canada and the USA.",
+      title: homeTitle,
+      description: site.isCA
+        ? "Official Odoo Ready Partner in Calgary, Alberta. Odoo implementation, migration, support and ERP recovery across Canada and the USA."
+        : "Official Odoo Ready Partner. Odoo implementation, migration, support and ERP recovery for businesses across the United States and Canada.",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Odoo Partner in Calgary, Canada & USA | ERP Titans",
+      title: homeTitle,
       description: "Official Odoo Ready Partner. Odoo implementation, migration, support and ERP recovery.",
     },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },

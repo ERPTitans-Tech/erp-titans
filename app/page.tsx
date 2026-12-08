@@ -7,10 +7,17 @@ import Outcomes from "@/components/home/Outcomes";
 import CTA from "@/components/home/CTA";
 
 import { alternatesFor, getSite } from "@/lib/site";
-export const metadata = {
-  title: { absolute: "Odoo Partner in Calgary, Canada & USA | ERP Titans" },
-  alternates: alternatesFor("/"),
-};
+export async function generateMetadata() {
+  const { isCA } = await getSite();
+  return {
+    title: {
+      absolute: isCA
+        ? "Odoo Partner in Calgary, Canada & USA | ERP Titans"
+        : "Odoo Implementation Partner for US & Canadian Businesses | ERP Titans",
+    },
+    alternates: alternatesFor("/"),
+  };
+}
 
 export default async function Home() {
   const { isCA } = await getSite();
