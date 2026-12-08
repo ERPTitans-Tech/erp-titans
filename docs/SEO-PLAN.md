@@ -1,6 +1,6 @@
 # ERP Titans SEO Plan
 *Goal: rank as the leading Odoo partner for Calgary, and be found across Canada and the USA (TX, CA, MT, NY, FL, AZ and beyond).*
-*Last updated: November 23, 2026*
+*Last updated: December 8, 2026*
 
 ---
 
@@ -121,3 +121,37 @@ Footer links to every service and location page; location pages link to all serv
 ## 5. Open items to confirm
 - Street address and phone for each office, if they can be public (then added to the website and structured data).
 - Next.js security update (Hostinger pull request #1): applied on main on Nov 23, 2026 (Next.js 16.4.1, nodemailer 9.1.1). The pull request can be closed.
+
+---
+
+## 6. Update: December 8, 2026
+
+### Where we stand
+- Searches like "Odoo implementation partner Canada" are dominated by Odoo's own partner directory (odoo.com/partners/...), where Gold partners and other Calgary Ready partners appear. Our ERPResearch profile shows up for "ERP Titans"; our own pages are not yet ranking for the broad terms.
+- **Biggest single lever off-site: the ERP Titans page in Odoo's partner directory** (references, description, certifications, partner level).
+
+### Done on the website today
+- **Insights hub** (/insights) with four expert guides, each with Article, FAQ and Breadcrumb structured data and links into services and case studies:
+  - /insights/odoo-implementation-guide (targets "Odoo implementation", "Odoo implementation cost/timeline", "Odoo partner Canada/USA")
+  - /insights/fix-failed-odoo-implementation (targets "failed Odoo implementation", "Odoo rescue", "change Odoo partner")
+  - /insights/quickbooks-to-odoo-migration (targets "QuickBooks to Odoo", GST/HST, US sales tax)
+  - /insights/odoo-for-manufacturing (targets "Odoo manufacturing", "Odoo MRP", batch yield, costing)
+- "Insights" in the main menu and footer; every service page links to its matching guide; guides added to both sitemaps.
+- Herbal products manufacturer case study published, with its own share image; Case Studies menu now lists every published case study automatically.
+- Organization structured data: phone (+1-587-577-8497) and ERPResearch profile added.
+- /llms.txt added to help AI assistants describe ERP Titans accurately.
+- IndexNow set up (key file at /1e812f4d09746fd2cf0ed339b9a94aa0.txt); all 36 URLs on both domains submitted to Bing/IndexNow today.
+
+### Your next actions (in order of impact)
+- [ ] **Odoo partner directory page:** add both case studies as references (cannabis client may be named there; herbal client only with permission), write a description mentioning Calgary, Canada, USA, Odoo implementation and rescue, and link to erptitans.com. Push consultant certifications on the current Odoo version to move from Ready toward Silver.
+- [ ] **Google Business Profile:** record the verification video (Google Maps app → ERP Titans Inc → Get verified). Unverified profiles don't show in local results.
+- [ ] **Search Console (both properties):** request indexing for /insights, the four guides and /case-studies/herbal-products-manufacturer.
+- [ ] **Bing Webmaster Tools:** import from Google Search Console.
+- [ ] **Reviews:** ask both case study clients for a Google review mentioning Odoo.
+- [ ] **Directory profiles:** Clutch and GoodFirms, with the same name, phone and address as everywhere else.
+- [ ] **LinkedIn:** share each new guide and case study (drives early traffic and links).
+
+### Ongoing (I keep doing this each time we work on the site)
+- One new guide or case study per month, each targeting a specific search.
+- Keep titles, descriptions, structured data, sitemaps and internal links current on every new page.
+- Re-submit new and changed URLs to IndexNow after each deploy.
