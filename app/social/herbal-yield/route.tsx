@@ -113,8 +113,8 @@ export async function GET() {
               }}
             >
               {icon(f.d)}
-              <div style={{ display: "flex", marginTop: 14, fontSize: 27, fontWeight: 600, color: NAVY }}>{f.t}</div>
-              <div style={{ display: "flex", marginTop: 4, fontSize: 22, color: "#475569" }}>{f.s}</div>
+              <div style={{ display: "flex", marginTop: 14, fontSize: 24, fontWeight: 600, color: NAVY }}>{f.t}</div>
+              <div style={{ display: "flex", marginTop: 4, fontSize: 20, color: "#475569" }}>{f.s}</div>
             </div>
           ))}
         </div>
