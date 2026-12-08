@@ -162,3 +162,11 @@ Footer links to every service and location page; location pages link to all serv
 | ERP Titans SEO health check | Every 6 hours (about 5:15 am, 11:15 am, 5:15 pm, 11:15 pm) | Checks sitemaps, robots.txt and key pages on both domains for errors, missing titles/descriptions or accidental noindex | No, report only |
 | ERP Titans daily ranking watch | Daily, 4:41 pm | Searches 11 target queries, logs where ERP Titans appears in docs/seo-rank-log.md on the `seo-reports` branch, suggests the best content opportunity and off-site actions | No (logs to a separate branch) |
 | ERP Titans weekly SEO guide draft | Mondays, 1:23 pm | Researches and writes one new Insights guide, opens a pull request for approval | No, nothing goes live until the owner approves |
+
+### Direction from the owner (December 8, 2026): the USA is the main target market
+- erptitans.com is the primary site and leads with the USA; erptitans.ca keeps leading with Calgary and Canada. Both keep being optimized continuously.
+- erptitans.com homepage title is now "Odoo Implementation Partner for US & Canadian Businesses", with a US-first description.
+- New US state pages (genuinely local: tax structure, time zone, industries, cities, FAQs): Illinois, Georgia, Washington, Colorado, Ohio, Pennsylvania (now 12 US state pages plus the USA hub). Added to structured data, the sitemap, the locations hub and the footer, and submitted to IndexNow.
+- Scheduled tasks updated: the ranking watch tracks 15 US searches first and 3 Canadian ones; the weekly task alternates between new guides, new US state pages and on-page fixes, US first, always as a pull request for approval.
+- Next US state pages queued for the weekly task: North Carolina, Michigan, New Jersey, Utah, Tennessee, Wisconsin, Minnesota, Oregon.
+- Off-site for the US: mention US coverage on the Odoo partner directory page and ERPResearch profile; ask US clients for reviews; consider US-focused directories (Clutch US).
