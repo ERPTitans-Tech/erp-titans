@@ -31,6 +31,15 @@ export async function GET(req: Request) {
     photoErr = String(e);
   }
 
+  // Inter for the headline (satori needs woff/ttf, not woff2); falls back to the default font
+  const fonts: { name: string; data: ArrayBuffer; weight: 400 | 600 | 800; style: "normal" }[] = [];
+  for (const w of [400, 600, 800] as const) {
+    try {
+      const f = await fetch(`https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-${w}-normal.woff`, { cache: "force-cache" });
+      if (f.ok) fonts.push({ name: "Inter", data: await f.arrayBuffer(), weight: w, style: "normal" });
+    } catch {}
+  }
+
   // plain-text health check: /social/herbal-manufacturer?check=1
   if (new URL(req.url).searchParams.get("check") === "1") {
     return new Response(`photo: ${photoSrc ? "ok " + Math.round((photoSrc.length * 3) / 4 / 1024) + " KB" : "failed " + photoErr}\nlogo: ${logo.length} bytes`, {
@@ -40,7 +49,7 @@ export async function GET(req: Request) {
 
   const image = new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "Inter, sans-serif" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {photoSrc ? (
           <img
@@ -112,10 +121,10 @@ export async function GET(req: Request) {
           >
             ODOO CASE STUDY
           </div>
-          <div style={{ display: "flex", marginTop: wide ? 14 : 24, fontSize: wide ? 56 : 84, fontWeight: 800, lineHeight: 1.04 }}>
+          <div style={{ display: "flex", marginTop: wide ? 14 : 24, fontSize: wide ? 56 : 84, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2 }}>
             From raw herb to product profit
           </div>
-          <div style={{ display: "flex", marginTop: wide ? 10 : 18, fontSize: wide ? 24 : 34, color: "#DBEAFE" }}>
+          <div style={{ display: "flex", marginTop: wide ? 10 : 18, fontSize: wide ? 24 : 34, fontWeight: 600, color: "#DBEAFE" }}>
             Herbal products manufacturing · erptitans.com
           </div>
         </div>
@@ -124,6 +133,7 @@ export async function GET(req: Request) {
     {
       width: W,
       height: H,
+      ...(fonts.length ? { fonts } : {}),
       headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" },
     }
   );
