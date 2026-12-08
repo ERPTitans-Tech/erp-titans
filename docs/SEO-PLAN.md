@@ -170,3 +170,26 @@ Footer links to every service and location page; location pages link to all serv
 - Scheduled tasks updated: the ranking watch tracks 15 US searches first and 3 Canadian ones; the weekly task alternates between new guides, new US state pages and on-page fixes, US first, always as a pull request for approval.
 - Next US state pages queued for the weekly task: North Carolina, Michigan, New Jersey, Utah, Tennessee, Wisconsin, Minnesota, Oregon.
 - Off-site for the US: mention US coverage on the Odoo partner directory page and ERPResearch profile; ask US clients for reviews; consider US-focused directories (Clutch US).
+
+---
+
+## 7. Update: December 8, 2026 (evening): erptitans.ca Search Console coverage
+
+### What the erptitans.ca Pages report showed (export of Dec 8)
+- 13 indexed, 34 not indexed. Not-indexed jumped from 8 to 34 on Nov 23 (Google read the full sitemap); indexed has only grown 11 → 13 since. Impressions 0–6 a day.
+- 22 **Discovered – currently not indexed**: Google knows the URLs but hasn't fetched them. Normal for a new, lightly linked domain; fixed mainly by links from other sites and by not asking Google to crawl pages it doesn't need.
+- 3 **Duplicate, Google chose different canonical**: .ca and .com pages with near-identical text; Google folds the .ca copy into .com.
+- 5 page with redirect, 2 duplicate without user-selected canonical, 1 not found (404), 1 crawled – not indexed. The redirects are expected (http/www/old case-study URLs).
+
+### Fixed on the website
+- **Each location page now belongs to one domain.** US state pages and the USA hub are canonical on erptitans.com only; Calgary, Alberta, British Columbia and Canada pages are canonical on erptitans.ca only. The copy on the other domain still works for visitors but points its canonical (and its structured data) at the owning domain, and is left out of that domain's sitemap. Shared pages (home, services, guides, case studies, industries) stay as .ca/.com pairs with hreflang.
+- Result: the erptitans.ca sitemap goes from 42 to 29 URLs (all genuinely Canadian or shared), erptitans.com from 42 to 38. Google stops being asked to index 13 US pages on .ca that it would never show there, which removes the "chose different canonical" conflict and frees crawl for the pages that matter.
+- **Sitemap last-modified dates** now show the deploy date instead of the time of each request (a date that changes on every fetch is ignored by Google).
+
+### Your Search Console steps after this goes live
+- [ ] Both properties → Sitemaps → open the sitemap → it should show 29 (.ca) / 38 (.com) URLs. No need to resubmit unless it shows an error.
+- [ ] erptitans.ca → URL Inspection → Request indexing (a few a day): /odoo-partner-calgary, /odoo-partner-canada, /odoo-implementation-alberta, /industries/cannabis, /case-studies/top-tier-cannabis-brand, /odoo-rescue, /insights/fix-failed-odoo-implementation.
+- [ ] erptitans.com → same for /odoo-partner-usa, /odoo-partner-texas, /odoo-partner-california, /odoo-partner-florida, /odoo-partner-new-york, /odoo-rescue, /insights/quickbooks-to-odoo-migration.
+- [ ] Pages report → "Duplicate, Google chose different canonical" → **Validate fix** (about a week after deploy).
+- [ ] Export the URL lists behind "Not found (404)" and "Duplicate without user-selected canonical" (click the row → Export) so the exact pages can be checked.
+- [ ] Export the erptitans.com Pages report too (primary market).

@@ -4,14 +4,15 @@ import LocationHero from "@/components/locations/LocationHero";
 import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { ORG_ID } from "@/lib/seo";
-import { getSite } from "@/lib/site";
+import { CA_URL, COM_URL } from "@/lib/site";
 import { locations, type Location } from "@/lib/locations";
 import { odooServices } from "@/lib/odoo-services";
 import Tick from "@/components/ui/Tick";
 import FaqSplit from "@/components/ui/FaqSplit";
 
 export default async function LocationPage({ loc }: { loc: Location }) {
-  const SITE_URL = (await getSite()).base;
+  // Structured data uses the domain that owns this page (US pages: .com, Canadian pages: .ca), matching its canonical.
+  const SITE_URL = loc.country === "Canada" ? CA_URL : COM_URL;
   const url = `${SITE_URL}/${loc.slug}`;
   const related = locations.filter((l) => l.slug !== loc.slug && (l.country === loc.country || l.kind === "Country")).slice(0, 6);
 

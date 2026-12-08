@@ -1,24 +1,31 @@
 import type { MetadataRoute } from "next";
-import { getSite, CA_URL, COM_URL } from "@/lib/site";
+import { getSite, homeDomainFor, CA_URL, COM_URL } from "@/lib/site";
 import { locations } from "@/lib/locations";
 import { publishedCaseStudies } from "@/lib/case-studies";
 import { odooServices } from "@/lib/odoo-services";
 import { insights } from "@/lib/insights";
 
-// Generated per domain: erptitans.ca lists .ca URLs, erptitans.com lists .com URLs,
-// each with the other domain as an hreflang alternate.
+// Generated per domain: erptitans.ca lists .ca URLs, erptitans.com lists .com URLs.
+// Shared pages carry the other domain as an hreflang alternate. Location pages are listed only on
+// the domain that owns them (US pages on .com, Canadian pages on .ca; see homeDomainFor).
+
+// Last-modified = when this deployment started, not the time of each request. A date that changes on
+// every fetch tells Google nothing, so it learns to ignore lastmod; a deploy date is honest and useful.
+const DEPLOYED_AT = new Date();
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { base } = await getSite();
-  const now = new Date();
+  const { base, isCA } = await getSite();
+  const here = isCA ? "ca" : "com";
   const page = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] = "monthly") => ({
     url: `${base}${path}`,
-    lastModified: now,
-    alternates: { languages: { "en-CA": `${CA_URL}${path}`, "en-US": `${COM_URL}${path}`, "x-default": `${COM_URL}${path}` } },
+    lastModified: DEPLOYED_AT,
+    ...(homeDomainFor(path)
+      ? {}
+      : { alternates: { languages: { "en-CA": `${CA_URL}${path}`, "en-US": `${COM_URL}${path}`, "x-default": `${COM_URL}${path}` } } }),
     changeFrequency,
     priority,
   });
 
-  return [
+  const entries = [
     page("", 1.0, "weekly"),
     page("/odoo", 0.95),
     page("/odoo-partner-calgary", 0.95),
@@ -38,4 +45,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/privacy-policy", 0.3, "yearly"),
     page("/terms-of-service", 0.3, "yearly"),
   ];
+
+  // Drop location pages that belong to the other domain.
+  return entries.filter((e) => {
+    const owner = homeDomainFor(e.url.slice(base.length));
+    return owner === null || owner === here;
+  });
 }
