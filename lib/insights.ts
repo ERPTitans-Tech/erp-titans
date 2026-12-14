@@ -311,8 +311,114 @@ export const insights: Insight[] = [
     ],
     related: [
       { href: "/case-studies/herbal-products-manufacturer", label: "Case study: herbal products manufacturer" },
+      { href: "/insights/odoo-for-food-and-supplement-manufacturing", label: "Guide: Odoo for food, supplement and herbal products manufacturers" },
       { href: "/industries/manufacturing", label: "Manufacturing ERP" },
       { href: "/odoo-implementation", label: "Odoo implementation services" },
+    ],
+  },
+
+  {
+    slug: "odoo-for-food-and-supplement-manufacturing",
+    title: "Odoo for Food, Supplement and Herbal Products Manufacturers: Lots, Expiry and Recall-Ready Records",
+    seoTitle: "ERP for Food & Supplement Manufacturers: Odoo Lot Tracking",
+    description:
+      "How food, dietary supplement and herbal products manufacturers use Odoo for lot traceability, expiry dates, batch records, quality checks and recall-ready reporting.",
+    keywords: [
+      "food manufacturing ERP",
+      "ERP for dietary supplement manufacturers",
+      "herbal products manufacturing ERP",
+      "Odoo for food manufacturing",
+      "Odoo lot traceability",
+      "Odoo expiration dates FEFO",
+      "nutraceutical ERP",
+    ],
+    category: "Manufacturing",
+    published: "2026-12-14",
+    readMins: 8,
+    intro:
+      "Food, dietary supplement and herbal products manufacturers carry a burden most manufacturers do not: every batch has to be traceable from the raw ingredient to the customer, every lot has a shelf life, and the records have to stand up when a customer, an auditor or a regulator asks. This guide explains how Odoo handles lot traceability, expiry and batch records, and what to get right when you set it up.",
+    takeaways: [
+      "Track every ingredient, bulk batch and finished good by lot from the day it is received.",
+      "Let expiry dates drive picking (FEFO), not memory.",
+      "Hold incoming ingredients until quality has released them.",
+      "Test a mock recall before go-live, not after a real one.",
+    ],
+    sections: [
+      {
+        h: "Why food and supplement makers outgrow general accounting and inventory tools",
+        p: [
+          "Small food and supplement businesses often start with accounting software, a spreadsheet of lots and paper batch sheets. It works until a customer asks which finished lots used a particular ingredient lot, a retailer asks for a recall test, or an auditor wants the full record for one batch. Answering from three disconnected sources takes hours or days.",
+          "In Odoo, purchasing, receiving, quality, manufacturing, inventory, sales and accounting work on the same records, so the trail from supplier lot to customer shipment already exists when someone asks for it.",
+        ],
+      },
+      {
+        h: "Lot traceability from ingredient to customer",
+        list: [
+          "Ingredients, packaging, bulk intermediates and finished goods are tracked by lot, with the supplier's lot recorded at receipt.",
+          "Manufacturing orders record which input lots were consumed and which finished lots were produced.",
+          "Odoo's traceability report follows a lot backward to its supplier and inputs, and forward to every delivery and customer that received it.",
+          "When a problem is found, suspect lots can be moved to a quarantine location so they cannot be picked or used.",
+        ],
+        after: [
+          "In the United States, the FDA Food Traceability Rule (FSMA Section 204) adds specific record-keeping for foods on its Food Traceability List; the FDA has proposed moving its compliance date to July 2028, so confirm the current date and whether your products are covered. In Canada, the Safe Food for Canadians Regulations require licensed food businesses to trace food one step forward and one step back. Odoo holds the data; your quality team and advisers decide what your obligations are.",
+        ],
+      },
+      {
+        h: "Expiry, best-before dates and FEFO picking",
+        p: [
+          "With lots and expiration dates switched on, Odoo stores an expiration date, a best-before date, a removal date and an alert date on each lot, calculated from rules you set per product. The person responsible for a product can be notified as lots approach their dates.",
+          "Setting the removal strategy to First Expired, First Out (FEFO) means pickers are directed to the lot that expires first, and if one lot runs short Odoo takes the balance from the next. That reduces write-offs and keeps short-dated stock from reaching customers who will not accept it.",
+        ],
+      },
+      {
+        h: "Dietary supplements and herbal products: batch records and identity testing",
+        p: [
+          "US dietary supplement manufacturers work under the FDA's current good manufacturing practice rule for supplements (21 CFR Part 111). Among other things it requires at least one appropriate test or examination to verify the identity of each dietary ingredient before use, and a batch production record that captures items such as the lot of each component used, its weight or measure, actual yield against theoretical yield, test results and quality control's release or rejection of the batch.",
+          "Odoo does not make a business compliant on its own, but it can carry much of the batch record. Incoming lots can be received through a quality step, with a quality check that must pass before stock moves on, bills of materials define the planned inputs and expected output, manufacturing orders capture actual consumption and yield, and quality checks and their results are attached to the batch. In Canada, natural health products follow their own licensing and good manufacturing practice requirements under the Natural Health Products Regulations, and the same Odoo structure supports those records.",
+        ],
+      },
+      {
+        h: "Costing that reflects yield and shelf-life losses",
+        p: [
+          "Food and botanical inputs vary from batch to batch, and some product is always lost to processing, testing and expiry. When yield, scrap and expired stock are recorded in Odoo with reasons, finance can see actual cost per batch and per product, not an average that hides the problem.",
+        ],
+      },
+      {
+        h: "What to get right during setup",
+        list: [
+          "Decide which products are lot-tracked (usually all ingredients, packaging with printed claims, intermediates and finished goods) and how lot numbers are formed.",
+          "Set expiration, best-before, removal and alert rules per product with your quality team.",
+          "Build a receiving flow with a quality hold, so nothing is used before it is released.",
+          "Model bills of materials with realistic expected yields, and record actual yield on every batch.",
+          "Agree with quality which checks and results must be attached to each batch before release.",
+          "Run a mock recall in a test copy of Odoo: pick an ingredient lot and trace it to customers and back.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can Odoo trace a recalled ingredient lot to every customer?",
+        a: "Yes, when lots are tracked from receipt through manufacturing and delivery. Odoo's traceability report follows a lot backward to its supplier and inputs and forward to the finished lots and customer deliveries that contain it.",
+      },
+      {
+        q: "Does Odoo track expiration and best-before dates?",
+        a: "Yes. With lots and expiration dates enabled, each lot carries an expiration, best-before, removal and alert date, and a First Expired, First Out (FEFO) removal strategy directs picking to the lot that expires first.",
+      },
+      {
+        q: "Is Odoo suitable for dietary supplement manufacturers?",
+        a: "Odoo can hold much of what a supplement batch record needs: component lots and quantities, actual and expected yield, quality checks and release decisions. Compliance with 21 CFR Part 111 depends on your procedures and quality system as well as the software, so we configure Odoo around the processes your quality team defines.",
+      },
+      {
+        q: "Do you work with food and supplement manufacturers in the United States and Canada?",
+        a: "Yes. We are headquartered in Calgary, Alberta and implement Odoo for food, herbal and natural products manufacturers across the United States and Canada.",
+      },
+    ],
+    related: [
+      { href: "/case-studies/herbal-products-manufacturer", label: "Case study: herbal products manufacturer" },
+      { href: "/insights/odoo-for-manufacturing", label: "Guide: Odoo for manufacturing, yield and costing" },
+      { href: "/industries/manufacturing", label: "Manufacturing ERP" },
+      { href: "/odoo-implementation", label: "Odoo implementation services" },
+      { href: "/odoo-partner-usa", label: "Odoo partner in the USA" },
     ],
   },
 ];

@@ -25,6 +25,7 @@
 - [How to recover a failed Odoo implementation](https://erptitans.com/insights/fix-failed-odoo-implementation)
 - [QuickBooks to Odoo migration checklist](https://erptitans.com/insights/quickbooks-to-odoo-migration)
 - [Odoo for manufacturing](https://erptitans.com/insights/odoo-for-manufacturing)
+- [Odoo for food, supplement and herbal products manufacturers](https://erptitans.com/insights/odoo-for-food-and-supplement-manufacturing)
 
 ## Contact
 - [Contact and booking](https://erptitans.com/contact) · sales@erptitans.com
