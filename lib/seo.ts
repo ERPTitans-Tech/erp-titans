@@ -41,6 +41,7 @@ export const organizationSchema = {
     { "@type": "State", name: "Colorado" },
     { "@type": "State", name: "Ohio" },
     { "@type": "State", name: "Pennsylvania" },
+    { "@type": "State", name: "Michigan" },
     { "@type": "Country", name: "United States" },
   ],
   knowsAbout: [

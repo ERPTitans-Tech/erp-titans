@@ -269,4 +269,48 @@ export const moreUsLocations: Location[] = [
       { q: "Can you take over a stalled Odoo project?", a: "Yes. We regularly take over projects mid-stream, starting with an audit and a clear plan to stabilize and finish." },
     ],
   },
+
+  /* ───────────────────────── MICHIGAN ───────────────────────── */
+  {
+    ...common,
+    slug: "odoo-partner-michigan",
+    place: "Michigan",
+    placeFull: "Michigan, USA",
+    title: "Odoo Partner in Michigan | Detroit, Grand Rapids Odoo",
+    description:
+      "Official Odoo Ready Partner serving Michigan manufacturers, food producers, cannabis businesses and distributors from Detroit to Grand Rapids with Odoo implementation and ERP recovery.",
+    h1: "Official Odoo Partner in Michigan",
+    subtitle:
+      "Automotive suppliers, furniture makers, food processors and licensed cannabis operators all need the same thing from an ERP: traceable production, accurate stock and a true cost per product.",
+    checklist: ["Official Odoo Partner", "Serving Michigan SMEs", "ERP Recovery Specialists"],
+    intro: [
+      "Automotive is Michigan's largest manufacturing subsector, but it is far from the only one. Metal fabrication, machinery, chemicals and food and beverage production all run deep, and West Michigan adds office furniture, plastics and medical devices. Many of these are small and mid-sized plants supplying much larger customers, where a late shipment or a missing lot record is a serious problem.",
+      "As an official Odoo Ready Partner, we implement Odoo for Michigan businesses around how the plant, warehouse and office actually work, and we recover projects that stalled. We map your processes first, then configure Odoo so purchasing, production, quality and accounting share one set of numbers.",
+    ],
+    localPoints: [
+      { title: "One statewide sales tax", text: "Michigan has no city or county sales tax. The work is in the exemptions: resale and industrial processing sales need the right tax treatment and exemption paperwork you can find later." },
+      { title: "Supplier-tier manufacturing", text: "Suppliers to automotive and furniture manufacturers work to customer release schedules, with outside processing, revision control and lot traceability to manage." },
+      { title: "Licensed cannabis market", text: "Michigan tracks cannabis through Metrc, and a wholesale tax on adult-use product took effect in January 2026, so inventory, invoicing and accounting have to agree." },
+      { title: "Eastern Time delivery", text: "Workshops and support run on Eastern Time business hours, or Central Time for the western Upper Peninsula counties that use it." },
+    ],
+    odooSetup: [
+      "Michigan sales and use tax, with fiscal positions for resale, industrial processing and other exempt customers",
+      "Bills of materials, routings and subcontracting for outside steps such as plating, coating or heat treating",
+      "Quality control points with lot and serial traceability from raw material to shipment",
+      "Batch production with yield, expiry dates and recall tracing for food and beverage producers",
+    ],
+    industries: [
+      { name: "Manufacturing", description: "Production planning, quality and costing for Michigan automotive suppliers, metal, furniture and food manufacturers.", href: IND.manufacturing },
+      { name: "Cannabis", description: "Lot traceability, lab results, costing and wholesale invoicing for Michigan licensees.", href: IND.cannabis },
+      { name: "Distribution & Logistics", description: "Warehouse, purchasing and fulfillment for Michigan distributors, including cross-border trade with Ontario.", href: IND.distribution },
+    ],
+    cities: ["Detroit", "Grand Rapids", "Warren", "Sterling Heights", "Ann Arbor", "Lansing", "Kalamazoo", "Holland", "Saginaw", "Traverse City"],
+    faqs: [
+      { q: "Do you implement Odoo for businesses in Detroit and Grand Rapids?", a: "Yes. We serve businesses across Michigan, including Metro Detroit, Grand Rapids and the lakeshore, delivering remotely on Eastern Time with on-site sessions when a phase calls for it." },
+      { q: "How does Odoo handle Michigan sales tax and the industrial processing exemption?", a: "Michigan has no local sales taxes, so the tax itself is simple to set up. We use fiscal positions to apply the right treatment to exempt customers and keep their certificates on the customer record. If you also sell into other states, AvaTax can automate those rates. Your accountant confirms which sales qualify." },
+      { q: "Can Odoo work for an automotive supplier?", a: "Yes, for many small and mid-sized suppliers. Odoo covers routings, subcontracting, quality checks and lot or serial traceability. Customer EDI, release schedules and labels usually need an integration, so we review those requirements before confirming scope." },
+      { q: "Does Odoo replace Metrc for Michigan cannabis businesses?", a: "No. Metrc remains the state's tracking system. Odoo runs the business around it: production, costing, lab results, sales and accounting. We have delivered a full Odoo ERP for a licensed cannabis producer in Canada, and for Michigan we plan the Metrc data flow and the wholesale tax treatment with you and your accountant." },
+      { q: "Can you take over a stalled Odoo project in Michigan?", a: "Yes. ERP recovery is our core specialty. We start with an audit of the configuration, data and custom code, then agree a clear plan to stabilize and finish." },
+    ],
+  },
 ];
