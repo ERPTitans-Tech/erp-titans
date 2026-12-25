@@ -433,3 +433,30 @@ No change: ERP Titans did not appear for any of the 18 queries (no erptitans.com
 | CA | cannabis erp odoo | Not found | Partner cannabis ERP pages/blogs, ERP listicles, cannabis software vendors |
 
 Notes: sixteenth logged day with the same picture. "food and herbal products manufacturing erp" still has no Odoo partner content at all (only large ERP vendors' blogs), and the ready-made "Odoo for food, supplement and herbal products manufacturers" guide on branch seo/food-supplement-manufacturing-guide (from 2026-12-14) is still not merged to main, so publishing it is the quickest available US win.
+
+## 2026-12-25
+
+No change: ERP Titans did not appear for any of the 18 queries (no erptitans.com/.ca page, Odoo directory listing or ERPResearch profile).
+
+| Market | Query | ERP Titans result | Top result type |
+|---|---|---|---|
+| US | odoo implementation partner usa | Not found | odoo.com partner directory listings, partner "USA" landing pages, dev.to listicle, "choose a partner in the USA" guides |
+| US | odoo partner united states | Not found | odoo.com directory + partner listings, Odoo "become a partner" event, oec.sh directory, ERPResearch US list, partner USA pages |
+| US | odoo implementation services | Not found | Large dev-agency service pages, Fiverr/IndiaMART/G2, SlideShare, Medium, Dribbble |
+| US | odoo consultant usa | Not found | odoo.com directory, partner "consultant/implementation USA" pages (incl. one "US & Canada" page), Upwork/Fiverr, job listings, dev.to listicles |
+| US | odoo partner texas | Not found | odoo.com listings, several partner Texas landing pages, Clutch/DesignRush/ERPResearch profiles, Texas "atlas" page |
+| US | odoo partner california | Not found | odoo.com listings, Elioplus, partner California blog pages, ERPResearch profiles, GoodFirms |
+| US | odoo partner florida | Not found | odoo.com listing, partner Florida/Miami pages, Florida "atlas" page, ERPResearch, Elioplus, Clutch |
+| US | odoo partner new york | Not found | Odoo NYC event pages, partner NY/NYC pages, ERPResearch profiles |
+| US | odoo partner illinois / chicago | Not found | odoo.com listing (one Chicago partner, many locales), ERPResearch profiles, Odoo roadshow pages, partner Chicago city pages |
+| US | odoo partner georgia / atlanta | Not found | odoo.com listings + Atlanta events, partner Atlanta/Georgia blog pages |
+| US | odoo partner colorado / denver | Not found | odoo.com listing for one Denver partner in ~15 locales, one more odoo.com listing, ERPResearch; no partner Colorado page |
+| US | fix failed odoo implementation | Not found | #1 partner blog article ("why your Odoo implementation is not working"), then Odoo forum / GitHub / mailing-list threads |
+| US | quickbooks to odoo migration | Not found | Odoo forum threads, Odoo Apps importer modules, Odoo event talk, a couple of partner guides |
+| US | odoo for manufacturing small business | Not found | odoo.com product pages, partner blogs, competitor-software comparisons, 2026 "Odoo for manufacturing" guides |
+| US | food and herbal products manufacturing erp | Not found | Large ERP vendor blogs (spice / food & beverage, many locales), MRP vendor blog; no Odoo partner content |
+| CA | odoo partner calgary | Not found | Odoo directory + Clutch/GoodFirms/ERPResearch profiles for one Calgary partner, ERPResearch/ERP-Pilot for another, partner Calgary page, Elioplus |
+| CA | odoo implementation partner canada | Not found | odoo.com partner directory listings (many Canadian partners) |
+| CA | cannabis erp odoo | Not found | Partner cannabis ERP pages/blogs, ERP listicles, cannabis software vendors |
+
+Notes: seventeenth logged day with the same picture. main already holds the Colorado/Illinois/Georgia state pages and the food/supplement/herbal guide, but none is showing in search yet; "odoo partner colorado / denver" and "food and herbal products manufacturing erp" still have no competing partner page, so getting those two URLs indexed (Search Console URL inspection) is the fastest US lever.
