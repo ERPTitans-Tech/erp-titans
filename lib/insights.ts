@@ -11,7 +11,7 @@ export type Insight = {
   seoTitle: string; // <title>, ~60 chars
   description: string; // meta description, ~155 chars
   keywords: string[];
-  category: "Implementation" | "Recovery" | "Migration" | "Manufacturing";
+  category: "Implementation" | "Recovery" | "Migration" | "Manufacturing" | "Accounting";
   published: string; // YYYY-MM-DD
   readMins: number;
   intro: string;
@@ -248,8 +248,117 @@ export const insights: Insight[] = [
     ],
     related: [
       { href: "/odoo-migration", label: "Odoo migration and upgrade services" },
+      { href: "/insights/odoo-us-sales-tax", label: "Guide: US sales tax in Odoo, multi-state and AvaTax" },
       { href: "/odoo-implementation", label: "Odoo implementation services" },
       { href: "/odoo-partner-canada", label: "Odoo partner in Canada" },
+    ],
+  },
+
+  {
+    slug: "odoo-us-sales-tax",
+    title: "US Sales Tax in Odoo: Multi-State Setup, Economic Nexus and AvaTax",
+    seoTitle: "Odoo US Sales Tax: Multi-State Setup & AvaTax Guide",
+    description:
+      "How to set up US sales tax in Odoo: economic nexus, fiscal positions by state, when to use the AvaTax integration, exempt customers and what to test before go-live.",
+    keywords: [
+      "Odoo sales tax",
+      "Odoo US sales tax",
+      "Odoo multi-state sales tax",
+      "Odoo AvaTax",
+      "Odoo Avalara integration",
+      "Odoo fiscal positions United States",
+      "Odoo sales tax nexus",
+    ],
+    category: "Accounting",
+    published: "2026-12-28",
+    readMins: 8,
+    intro:
+      "Sales tax is one of the first things US businesses ask about when they move to Odoo, and one of the easiest to get wrong. There is no single national rate: each state sets its own rules, many cities and counties add their own, and where you have to collect depends on where you have nexus. This guide explains how Odoo handles US sales tax, when the built-in setup is enough, when an automated tax engine makes sense, and what to check before go-live.",
+    takeaways: [
+      "Start with a nexus review: Odoo can only collect the tax you tell it you owe.",
+      "A few states with simple rules can be handled with Odoo taxes and fiscal positions.",
+      "Selling into many states or local jurisdictions usually calls for the AvaTax integration.",
+      "Test real orders for each state, exempt customers and refunds before go-live.",
+    ],
+    sections: [
+      {
+        h: "Why US sales tax is harder than it looks",
+        p: [
+          "In the United States, sales tax is set by states and, in many states, by counties, cities and special districts as well. Rules also differ on what is taxable: the same product can be taxable in one state and exempt in another, and shipping charges are treated differently from state to state.",
+          "Since the 2018 Supreme Court decision in South Dakota v. Wayfair, states can require out-of-state sellers to collect sales tax once their sales into the state pass an economic threshold, even with no physical presence there. Every state that has a statewide sales tax now has economic nexus rules, and many also have marketplace facilitator rules that shift collection to the marketplace for sales made through it. A growing manufacturer or distributor can therefore owe sales tax in states where it has no office or warehouse.",
+        ],
+      },
+      {
+        h: "Step one: know where you have nexus",
+        p: [
+          "Odoo calculates the tax you configure; it does not decide where you are required to collect. Before any setup, list the states where you have physical presence (offices, warehouses, staff, inventory held by a third party) and the states where your sales may have passed an economic threshold.",
+          "That list is a tax and legal question, so we work from the answer your accountant or tax adviser gives, and we design the Odoo setup so new states can be added cleanly as you grow.",
+        ],
+      },
+      {
+        h: "Option 1: Odoo taxes and fiscal positions",
+        p: [
+          "For a business that collects in only a few states with straightforward rules, Odoo's standard tools can be enough. Each state tax is created as a tax in Odoo, and fiscal positions map the default tax to the right state tax based on the customer's delivery address. With automatic detection turned on, Odoo picks the fiscal position from the customer's country and state, and where needed a zip code range, so sales orders and invoices calculate the right tax without the salesperson choosing it.",
+        ],
+        list: [
+          "One tax per jurisdiction you collect in, posting to the right sales tax payable account.",
+          "One fiscal position per state, set to apply automatically, ordered so specific positions are checked before the general one.",
+          "An exempt fiscal position for resale and other exempt customers, applied on their contact.",
+          "Product-level tax settings for items that are treated differently, such as non-taxable goods.",
+        ],
+        after: [
+          "The limit of this approach is maintenance: local rates change and your team has to keep every tax up to date by hand. Once you collect in many states, or in states with many local rates, it stops being practical.",
+        ],
+      },
+      {
+        h: "Option 2: automated rates with the AvaTax integration",
+        p: [
+          "Odoo integrates with Avalara's AvaTax service for companies in the United States and Canada. Instead of maintaining rates yourself, Odoo sends the transaction to AvaTax, which returns the tax for the exact address down to state, county and city level, and Odoo applies it on the sales order and invoice.",
+        ],
+        list: [
+          "An AvaTax fiscal position, set to apply automatically for the states where you collect.",
+          "AvaTax tax categories on product categories or products, so taxability follows what you actually sell.",
+          "Customer address validation, so the rate is calculated for the right location.",
+          "Exemption codes synchronized from AvaTax and set on exempt customers.",
+          "Committed transactions in AvaTax, so the records used for your returns match what was invoiced in Odoo.",
+        ],
+        after: [
+          "Filing and remitting returns is not done inside Odoo. It is handled in Avalara's own services or by your accountant, from the transactions Odoo has recorded. Avalara's plans and pricing are set by Avalara and Odoo, so check the current options with them.",
+        ],
+      },
+      {
+        h: "Which approach fits your business",
+        list: [
+          "A handful of states, mostly one rate per state and a simple product range: Odoo fiscal positions are usually enough.",
+          "Many states, home-rule states with local rates, or a mixed product range with different taxability: the AvaTax integration usually saves time and reduces errors.",
+          "Sales through Shopify, Amazon or other channels: decide which system calculates tax for each channel, and make sure Odoo does not charge it a second time.",
+          "Selling into both the US and Canada: plan US sales tax and Canadian GST, HST and PST together, with separate fiscal positions and accounts.",
+        ],
+      },
+      {
+        h: "What to test before go-live",
+        list: [
+          "A sample order shipped to every state where you collect, compared with the expected result.",
+          "A customer with a resale or exemption certificate, to confirm no tax is charged.",
+          "Taxable and non-taxable products on the same order, and shipping charges.",
+          "Credit notes and refunds, so tax is reversed correctly.",
+          "Orders from eCommerce and point of sale, not just from the back office.",
+          "The sales tax payable report, reconciled with what your accountant needs for each return.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Does Odoo calculate US sales tax automatically?", a: "Yes. With taxes and fiscal positions set to apply automatically, Odoo picks the right state tax from the customer's address. For exact rates across many states and local jurisdictions, Odoo integrates with Avalara's AvaTax service." },
+      { q: "Do I need AvaTax with Odoo?", a: "Not always. A business collecting in a few states with simple rules can manage with Odoo's own taxes and fiscal positions. Selling into many states, or into states with many local rates, is where an automated tax engine usually pays off." },
+      { q: "Does Odoo file my sales tax returns?", a: "No. Odoo records the tax charged on every invoice and gives you the reports to prepare returns. Filing and payment are done through your tax provider's services or by your accountant." },
+      { q: "Can Odoo handle tax-exempt and resale customers?", a: "Yes. Exempt customers are given an exempt fiscal position or, with AvaTax, an exemption code, so their orders are calculated without tax." },
+      { q: "Can ERP Titans set up sales tax for US businesses?", a: "Yes. We configure Odoo sales tax for businesses across the United States, working from your accountant's nexus advice, and we review existing setups as part of an Odoo health check." },
+    ],
+    related: [
+      { href: "/odoo-implementation", label: "Odoo implementation services" },
+      { href: "/odoo-integration", label: "Odoo integration services" },
+      { href: "/odoo-partner-usa", label: "Odoo partner in the USA" },
+      { href: "/insights/quickbooks-to-odoo-migration", label: "Guide: QuickBooks to Odoo migration" },
     ],
   },
 

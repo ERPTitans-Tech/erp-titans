@@ -24,6 +24,7 @@
 - [Odoo implementation guide](https://erptitans.com/insights/odoo-implementation-guide)
 - [How to recover a failed Odoo implementation](https://erptitans.com/insights/fix-failed-odoo-implementation)
 - [QuickBooks to Odoo migration checklist](https://erptitans.com/insights/quickbooks-to-odoo-migration)
+- [US sales tax in Odoo: multi-state setup and AvaTax](https://erptitans.com/insights/odoo-us-sales-tax)
 - [Odoo for manufacturing](https://erptitans.com/insights/odoo-for-manufacturing)
 
 ## Contact
